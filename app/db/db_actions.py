@@ -67,7 +67,7 @@ async def add_subject(user_id: int, member_id: int, subject_id: int, db: AsyncSe
 
 
 async def remove_subject(user_id: int, subject_id: int, db: AsyncSession, name: str) -> bool:
-    user: Optional[User] = await db.scalar(select(User).filter_by(name=name))
+    user: Optional[User] = await db.scalar(select(User).filter_by(id=user_id, role=user_id ,name=name))
     if not user:
         return False
     subject: Optional[Subject] = await db.scalar(select(Subject).filter_by(id=subject_id))
